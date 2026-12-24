@@ -1,25 +1,24 @@
 # About Project-Aphrodite
-This is a project for my riceing of arch linux i will be useing this as a download for the .sh script
+This is a project for my Arch Linux KDE Plasma 6 ricing setup, distributed via shell scripts and theme archives.
 
-# installing the configs
-Use the install script at:
- ```bash
- sh -c "$(wget -qO- https://raw.githubusercontent.com/sky-fire-785/Project-Aphrodite/refs/heads/Main-PC/install.sh)"
-```
+# Installing the configs
+Run the interactive installer (`tools/installv2.sh`), which lets you **Install**, **Update/Fix**, or **Remove** Project-Aphrodite with a single `sudo` prompt.
 
-You can ge the file and run it that way useing wget:
- ```bash
- wget "https://raw.githubusercontent.com/sky-fire-785/Project-Aphrodite/refs/heads/Main-PC/install.sh"
- sh install.sh
-```
-Via curl 
+Via `curl` (recommended):
 ```bash
-curl -O ""
-install.sh
-```
-Via fetch
-```bash
-fetch -o - "https://raw.githubusercontent.com/sky-fire-785/Project-Aphrodite/refs/heads/Main-PC/install.sh"
+bash -c "$(curl -fsSL "https://raw.githubusercontent.com/sky-fire-785/Project-Aphrodite/refs/heads/Main-PC/tools/installv2.sh")"
 ```
 
-# standerd install
+Via `wget`:
+```bash
+bash -c "$(wget -qO- "https://raw.githubusercontent.com/sky-fire-785/Project-Aphrodite/refs/heads/Main-PC/tools/installv2.sh")"
+```
+
+Via `fetch`:
+```bash
+bash -c "$(fetch -o - "https://raw.githubusercontent.com/sky-fire-785/Project-Aphrodite/refs/heads/Main-PC/tools/installv2.sh")"
+```
+
+> **Note:** The legacy root `install.sh` script is discontinued in favor of `tools/installv2.sh`.
+
+For full architecture notes, theme layouts, Rofi mouse controls, Wayland blur tips, troubleshooting, and the changelog, see [`docs/DOCUMENTATION.md`](docs/DOCUMENTATION.md).
