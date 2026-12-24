@@ -1,5 +1,6 @@
 [Desktop Entry]
 Exec=rofi -show drun
+Icon=system-search
 Name=rofi
 NoDisplay=true
 StartupNotify=false

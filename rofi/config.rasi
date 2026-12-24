@@ -1,18 +1,23 @@
 configuration {
-    modi: "drun,calc,filebrowser";
+    modes: "drun,calc,filebrowser";
     show-icons: true;
-    icon-theme: "Papirus";
+    icon-theme: "Project-Aphrodite-Icons";
+
+    /* Mouse usability */
+    hover-select: true;
+    me-select-entry: "";
+    me-accept-entry: "MousePrimary";
+    me-accept-custom: "MouseSecondary";
 
     /* These control the text on the actual buttons */
     display-drun: "Apps";
     display-calc: "Calc";
     display-filebrowser: "Files";
 
-    /* Keeps your 2-line app text format */
-    drun-display-format: "{name}\n<span weight='light' size='small' color='#888888'>{generic}</span>";
-
-
+    /* Conditional 2-line app text format (no blank second line when generic is empty) */
+    drun-display-format: "{name}[ \n<span weight='light' size='small' color='#888888'>{generic}</span>]";
 }
+
 * {
     /* THE GLASSY MONOCHROME PALETTE */
     bg: #000000B3;        /* 70% Transparent Black for the main window */
@@ -27,7 +32,7 @@ configuration {
 
 /* The Main Window */
 window {
-    width: 270px;
+    width: 400px;
     background-color: @bg;
     border-radius: 12px;
     padding: 15px;
@@ -36,7 +41,7 @@ window {
 
 mainbox {
     spacing: 15px;
-    /* THIS is the magic line that forces the tabs to actually render at the bottom */
+    /* Forces the tabs to render at the bottom */
     children: [ inputbar, listview, mode-switcher ];
 }
 
@@ -59,11 +64,12 @@ entry {
     placeholder-color: @fg-alt;
     text-color: @fg;
     vertical-align: 0.5;
+    cursor: text;
 }
 
 /* The App List */
 listview {
-    lines: 5;
+    lines: 6;
     columns: 1;
     spacing: 5px;
     padding: 6px 0px 0px 0px;
@@ -75,14 +81,17 @@ element {
     padding: 12px 15px;
     border-radius: 8px;
     spacing: 15px;
+    cursor: pointer;
 }
 
 element-icon {
     size: 24px;
+    cursor: inherit;
 }
 
 element-text {
     text-color: inherit;
+    cursor: inherit;
 }
 
 /* Unselected Apps - Let the transparent window background show through */
@@ -98,6 +107,7 @@ element selected.alternate {
     background-color: @bg-alt;
     text-color: @fg;
 }
+
 /* --- THE MODE SWITCHER (BOTTOM TABS) --- */
 mode-switcher {
     spacing: 10px;
@@ -110,6 +120,7 @@ button {
     background-color: transparent;
     text-color: @fg-alt;   /* Faded gray text */
     border-radius: 8px;
+    cursor: pointer;
 }
 
 /* The Currently Active Tab */
